@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log In — OpenChat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast-wrap"></div>
+<div class="auth-page">
+  <div class="auth-orb auth-orb-1"></div>
+  <div class="auth-orb auth-orb-2"></div>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <img src="logo.png" alt="OpenChat logo">
+      <div class="auth-logo-name"><span class="o">Open</span><span class="c">Chat</span></div>
+    </div>
+
+    <h1 class="auth-title">Welcome back 👋</h1>
+    <p class="auth-sub">Sign in to continue your conversations.</p>
+
+    <form class="auth-form" id="loginForm" onsubmit="return false">
+      <div class="field">
+        <label for="identifier">Email or Username</label>
+        <div class="input-wrap">
+          <svg class="ico" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <input class="input padl" id="identifier" type="text" placeholder="email or @username" autocomplete="username" autocorrect="off" autocapitalize="none">
+        </div>
+        <span id="err-id" style="font-size:.75rem;color:var(--red);display:none"></span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <svg class="ico" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input class="input padl padr" id="password" type="password" placeholder="Your password" autocomplete="current-password">
+          <button type="button" class="ico-r" onclick="togglePwd()" style="background:none;color:var(--text-3)">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <span id="err-pw" style="font-size:.75rem;color:var(--red);display:none"></span>
+      </div>
+
+      <!-- Demo note -->
+      
+
+      <button class="btn btn-primary w-full" id="loginBtn" onclick="doLogin()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Log In
+      </button>
+    </form>
+
+    <p class="auth-switch">Don't have an account? <a href="signup.html">Sign up free</a></p>
+    <p class="auth-back"><a href="index.html">← Back to home</a></p>
+  </div>
+</div>
+
+<script src="storage.js"></script>
+<script src="auth.js"></script>
+<script src="notification.js"></script>
+<script>
+  if (DB.hasSession()) window.location.href = 'dashboard.html';
+
+  function togglePwd() {
+    const f = document.getElementById('password');
+    f.type = f.type === 'password' ? 'text' : 'password';
+  }
+
+  function doLogin() {
+    const identifier = document.getElementById('identifier').value.trim();
+    const password   = document.getElementById('password').value;
+    const errId = document.getElementById('err-id');
+    const errPw = document.getElementById('err-pw');
+    errId.style.display = errPw.style.display = 'none';
+
+    if (!identifier) { errId.textContent = 'Please enter your email or username.'; errId.style.display = 'block'; return; }
+    if (!password)   { errPw.textContent = 'Please enter your password.'; errPw.style.display = 'block'; return; }
+
+    const btn = document.getElementById('loginBtn');
+    btn.textContent = 'Signing in…'; btn.disabled = true;
+
+    const result = Auth.login(identifier, password);
+    if (!result.ok) {
+      if (result.msg.includes('password')) {
+        errPw.textContent = result.msg; errPw.style.display = 'block';
+        document.getElementById('password').classList.add('error');
+      } else {
+        errId.textContent = result.msg; errId.style.display = 'block';
+        document.getElementById('identifier').classList.add('error');
+      }
+      btn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Log In`;
+      btn.disabled = false;
+      return;
+    }
+
+    Toast.success('Welcome back! 👋', `Hello, ${result.user.username}!`);
+    setTimeout(() => window.location.href = 'dashboard.html', 800);
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

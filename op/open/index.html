@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenChat — The best way to chat securely with your team</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Landing-only supplemental styles */
+.land-hero-left { animation: heroLeft .6s .1s var(--ease-back) both; }
+.land-hero-right { animation: heroRight .6s .2s var(--ease-back) both; }
+@keyframes heroLeft  { from{opacity:0;transform:translateX(-30px)} to{opacity:1;transform:none} }
+@keyframes heroRight { from{opacity:0;transform:translateX(30px)}  to{opacity:1;transform:none} }
+.feat-item { display:flex;align-items:flex-start;gap:12px;padding:8px 0; }
+.feat-item .fi-ico { width:36px;height:36px;border-radius:var(--r-md);background:var(--blue-pale);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0; }
+.feat-item p { font-size:.85rem;color:var(--text-2);line-height:1.5; }
+.feat-item strong { display:block;font-family:var(--font-d);font-weight:700;color:var(--text-1);font-size:.875rem; }
+</style>
+</head>
+<body>
+<div class="land-page">
+
+  <!-- NAV -->
+  <nav class="land-nav">
+    <div class="land-nav-logo">
+      <img src="logo.png" alt="OpenChat">
+      <span><span class="o">Open</span><span class="c">Chat</span></span>
+    </div>
+    <div class="land-nav-links">
+      <a href="#" class="active">Home</a>
+      <a href="#features">Features</a>
+      <a href="#howitworks">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <div class="sep"></div>
+      <a href="login.html">Log in</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Sign up</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="land-hero">
+    <div class="land-hero-left">
+      <div class="land-hero-tag"><span></span> Free 30 days trial</div>
+      <h1 class="land-hero-h1">
+        The best way<br>
+        to <span class="blue">chat securely</span><br>
+        with your team.
+      </h1>
+      <p class="land-hero-p">
+        Real-time messaging with private @tags, group chats,
+        friend requests, and live online status — all in one
+        beautifully simple app.
+      </p>
+      <div class="land-hero-cta">
+        <a href="signup.html" class="btn btn-primary" style="padding:14px 32px;font-size:.95rem">Try for free</a>
+        <a href="#howitworks" class="btn btn-outline" style="padding:14px 32px;font-size:.95rem">See how it works</a>
+      </div>
+      <div class="land-social-proof">
+        <div class="land-avatars">
+          <div class="av av-sm" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">A</div>
+          <div class="av av-sm" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4)">B</div>
+          <div class="av av-sm" style="background:linear-gradient(135deg,#16a34a,#3b82f6)">C</div>
+          <div class="av av-sm" style="background:linear-gradient(135deg,#ec4899,#f97316)">D</div>
+        </div>
+        <div class="land-sp-text">Trusted by <strong>individuals &amp; teams</strong> at the world's best companies</div>
+      </div>
+    </div>
+
+    <div class="land-hero-right land-hero-visual">
+      <!-- Floating chips -->
+      <div class="land-chip land-chip-1">
+        <div class="dot dot-green"></div>
+        sourabh is online
+      </div>
+      <div class="land-chip land-chip-2">
+        💬 New message
+      </div>
+      <div class="land-chip land-chip-3">
+        <div class="dot dot-orange"></div>
+        @mohit private ✨
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="land-phone-wrap">
+        <div class="land-phone">
+          <div class="land-phone-inner">
+            <div class="land-phone-bar">
+              <div class="av av-xs" style="background:rgba(255,255,255,.2)">T</div>
+              <div>
+                <span style="display:block">Team Alpha</span>
+                <span style="display:block;font-size:.6rem;opacity:.7">3 members</span>
+              </div>
+            </div>
+            <div class="land-phone-msgs">
+              <div class="lpm in">Hey team! Meeting at 3pm? 📅</div>
+              <div class="lpm out">Sure, I'll be there 👍</div>
+              <div class="lpm priv">
+                <span class="priv-lbl">🔒 Private — only you see this</span>
+                @rahul bro I'll be 5 min late 😅
+              </div>
+              <div class="lpm in">Sounds good!</div>
+              <div class="lpm out">On my way now 🚀</div>
+            </div>
+            <div style="background:#fff;padding:8px 10px;display:flex;gap:6px;align-items:center">
+              <div style="flex:1;background:var(--bg-input);border-radius:12px;padding:6px 10px;font-size:.68rem;color:var(--text-3)">
+                Use @username for private...
+              </div>
+              <div style="width:26px;height:26px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff">➤</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="land-features">
+    <div class="land-features-inner">
+      <div class="land-features-hd">
+        <h2>Everything your team needs to chat</h2>
+        <p>Secure, fast, and beautifully designed messaging tools</p>
+      </div>
+      <div class="land-feat-grid">
+        <div class="land-feat-card">
+          <div class="land-feat-ico">🔒</div>
+          <h3>Private @Tag Messages</h3>
+          <p>Send a message inside a group that only the tagged person can see. True privacy within your team chats.</p>
+        </div>
+        <div class="land-feat-card">
+          <div class="land-feat-ico">🟢</div>
+          <h3>Live Online Status</h3>
+          <p>See who's online right now. Accurate last-seen timestamps update in real time, even across multiple tabs.</p>
+        </div>
+        <div class="land-feat-card">
+          <div class="land-feat-ico">👥</div>
+          <h3>Friend System</h3>
+          <p>Instagram-style user search with live suggestions. Send, accept, or decline friend requests instantly.</p>
+        </div>
+        <div class="land-feat-card">
+          <div class="land-feat-ico">💬</div>
+          <h3>Group Chats</h3>
+          <p>Create groups, add friends, upload a group image, and keep everyone in sync with unread message badges.</p>
+        </div>
+        <div class="land-feat-card">
+          <div class="land-feat-ico">🔔</div>
+          <h3>Smart Notifications</h3>
+          <p>Toast popups and badge counts for messages, requests, and @tags — never miss an important moment.</p>
+        </div>
+        <div class="land-feat-card">
+          <div class="land-feat-ico">⚡</div>
+          <h3>Multi-Tab Live Sync</h3>
+          <p>Use two accounts in two tabs simultaneously. Changes sync instantly across all open windows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="howitworks" style="padding:80px 48px;max-width:1200px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:52px">
+      <h2 style="font-family:var(--font-d);font-size:2.2rem;font-weight:900;letter-spacing:-.03em;margin-bottom:10px">Get started in seconds</h2>
+      <p style="color:var(--text-2);font-size:.95rem">No setup required. Just sign up and start chatting.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative">
+      <div style="position:absolute;top:32px;left:calc(16.6% + 32px);right:calc(16.6% + 32px);height:2px;background:var(--border);z-index:0"></div>
+      <div style="text-align:center;position:relative;z-index:1">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:1.4rem;font-weight:900;margin:0 auto 16px;box-shadow:var(--shadow-blue)">1</div>
+        <h3 style="font-family:var(--font-d);font-weight:800;margin-bottom:8px">Create Account</h3>
+        <p style="font-size:.85rem;color:var(--text-2);line-height:1.6">Sign up with username, email and password. Takes under 30 seconds.</p>
+      </div>
+      <div style="text-align:center;position:relative;z-index:1">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--cyan);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:1.4rem;font-weight:900;margin:0 auto 16px;box-shadow:0 8px 24px rgba(6,182,212,.4)">2</div>
+        <h3 style="font-family:var(--font-d);font-weight:800;margin-bottom:8px">Find Friends</h3>
+        <p style="font-size:.85rem;color:var(--text-2);line-height:1.6">Search by username, send friend requests, get accepted instantly.</p>
+      </div>
+      <div style="text-align:center;position:relative;z-index:1">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:1.4rem;font-weight:900;margin:0 auto 16px;box-shadow:var(--shadow-blue)">3</div>
+        <h3 style="font-family:var(--font-d);font-weight:800;margin-bottom:8px">Start Chatting</h3>
+        <p style="font-size:.85rem;color:var(--text-2);line-height:1.6">DMs, group chats, private @tags — everything in one dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section id="privacy" style="background:linear-gradient(135deg,#1a6ef5 0%,#06b6d4 100%);padding:64px 48px;text-align:center;margin:0 48px 60px;border-radius:var(--r-2xl);max-width:1200px;margin:0 auto 60px;width:calc(100% - 96px)">
+    <h2 style="font-family:var(--font-d);font-size:2rem;font-weight:900;color:#fff;letter-spacing:-.03em;margin-bottom:12px">Ready to chat securely?</h2>
+    <p style="color:rgba(255,255,255,.8);font-size:1rem;margin-bottom:28px">Join thousands of teams using OpenChat every day.</p>
+    <a href="signup.html" class="btn" style="background:#fff;color:var(--blue);padding:14px 36px;font-size:.95rem;font-family:var(--font-d);font-weight:800;box-shadow:0 8px 32px rgba(0,0,0,.2)">Get Started Free →</a>
+  </section>
+
+  <footer class="land-footer">
+    <p>© 2026 OpenChat. Built with ❤️ — <a href="signup.html">Sign up</a> · <a href="login.html">Log in</a></p>
+  </footer>
+</div>
+</body>
+</html>
